@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Bhai Vip signal Step</title>
+
+<style>
+:root{
+  --bg:#05070c;
+  --card:#0d1220;
+  --neon:#00ffcc;
+  --accent:#ff3b3b;
+  --gold:#ffc107;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:radial-gradient(circle at top,var(--card),var(--bg));
+  color:#fff;
+  min-height:100vh;
+  animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.container{
+  max-width:420px;
+  margin:auto;
+  padding:18px;
+}
+
+.card{
+  background:linear-gradient(145deg,#0e1428,#070b18);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 0 25px rgba(0,255,204,.12);
+  animation:pop .6s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.95);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+h1{
+  text-align:center;
+  color:var(--accent);
+  margin:5px 0 15px;
+  letter-spacing:1px;
+}
+
+.telegram{
+  display:block;
+  text-align:center;
+  padding:12px;
+  border-radius:30px;
+  border:2px solid var(--neon);
+  color:var(--neon);
+  font-weight:600;
+  text-decoration:none;
+  margin-bottom:18px;
+  transition:.3s;
+}
+
+.telegram:hover{
+  background:var(--neon);
+  color:#000;
+  box-shadow:0 0 15px var(--neon);
+}
+
+label{
+  font-size:13px;
+  color:#aaa;
+}
+
+input{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  border:none;
+  background:#0a1022;
+  color:#fff;
+  font-size:16px;
+  margin:8px 0 14px;
+}
+
+input:focus{
+  outline:2px solid var(--neon);
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  font-size:17px;
+  font-weight:600;
+  background:linear-gradient(90deg,#00ffcc,#00bfff);
+  color:#000;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,255,204,.4);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:18px;
+  animation:slideUp .6s ease;
+}
+
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+th{
+  color:var(--neon);
+  font-size:14px;
+  border-bottom:1px solid #222;
+  padding:8px 0;
+}
+
+td{
+  padding:10px 0;
+  border-bottom:1px solid #1a1a1a;
+}
+
+.amount{
+  color:var(--gold);
+  font-weight:bold;
+}
+
+.total{
+  text-align:center;
+  margin-top:14px;
+  color:#00ffcc;
+  font-weight:600;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{opacity:1}
+  50%{opacity:.6}
+}
+
+/* Mobile polish */
+@media(max-width:360px){
+  h1{font-size:20px}
+  button{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <h1>𝗕𝗥𝗔𝗡𝗗 🇧 🇭 🇦 🇮</h1>
+
+    <a class="telegram" href="https://t.me/brandnamberprediction">JOIN TELEGRAM CHANNEL</a>
+
+    <label>Total Balance (৳)</label>
+    <input type="number" id="balance" placeholder="যেমন: 5000">
+
+    <label>Total Steps (Default 7)</label>
+    <input type="number" id="steps" value="7" min="1">
+
+    <button onclick="generateSteps()">🔥 ধাপ তৈরি করুন 🔥</button>
+
+    <table id="table" style="display:none">
+      <thead>
+        <tr>
+          <th>STEP</th>
+          <th>AMOUNT</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+
+    <div class="total" id="total"></div>
+  </div>
+</div>
+
+<script>
+function generateSteps(){
+  let balance = parseFloat(balanceInput.value);
+  let steps = parseInt(stepsInput.value);
+
+  if(!balance || balance<=0) return alert("Balance লিখুন");
+  if(!steps || steps<=0) return alert("Steps লিখুন");
+
+  tbody.innerHTML="";
+  table.style.display="table";
+
+  let base = balance / (Math.pow(2,steps)-1);
+  let sum = 0;
+
+  for(let i=1;i<=steps;i++){
+    let amt = base * Math.pow(2,i-1);
+    sum += amt;
+
+    let tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>ধাপ ${i}</td>
+      <td class="amount">৳ ${amt.toFixed(2)}</td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  total.innerText = "সর্বমোট বরাদ্দ: ৳ " + sum.toFixed(2);
+}
+
+const balanceInput = document.getElementById("balance");
+const stepsInput = document.getElementById("steps");
+const tbody = document.getElementById("tbody");
+const table = document.getElementById("table");
+const total = document.getElementById("total");
+</script>
+
+</body>
+</html>
